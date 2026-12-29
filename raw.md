@@ -44,7 +44,7 @@ Driving enterprise modernization through the strategic architecture of agentic A
 
 **Cognizant Technology Solutions**
 **Software Developer**
-**09/04/2012-10/25/2013**
+**11/2006-10/2013**
 
   * Architected end-to-end Data Warehousing (EDW) and Business Intelligence solutions, leveraging Informatica, Teradata, and Oracle to transform complex legacy data into actionable executive insights.
   * Engineered and optimized high-performance database objects and complex SQL queries across Sybase and SQL Server, significantly improving data retrieval speeds for mission-critical client-server applications.
@@ -54,7 +54,7 @@ Driving enterprise modernization through the strategic architecture of agentic A
 
 ## **Education & Research**
 
-**PhD in Computer Science (AI Specialization)** | *University of Nebraska at Omaha* | *Research Focus: Applied AI, Socio-Technical Impact of AI.*
+**PhD in Computer Science (AI Specialization), in progress, part-time** | *University of Nebraska at Omaha* | *Research Focus: Applied AI, Socio-Technical Impact of AI.*
 
 **MS in Data Science** | *Bellevue University, Bellevue, Nebraska*
 
