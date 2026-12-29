@@ -8,8 +8,6 @@ middle_name:
 last_name: Pal
 contact_note:
 description: Anirban Pal, data scientist and AI researcher.
-footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
 footer_text: >
   Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
 keywords: data science, machine learning, explainable AI, LLM evaluation
