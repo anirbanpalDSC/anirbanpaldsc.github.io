@@ -20,8 +20,8 @@ description: Experience, education, publications and service.
 .rs .job,.rs .box{background:var(--global-card-bg-color);border:1px solid var(--global-divider-color);border-radius:8px;padding:1rem 1.25rem;margin-bottom:.75rem}
 .rs .job[hidden]{display:none}
 .rs h3{font-size:1.05rem;margin:0 0 .25rem}
-.rs .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.75rem}
-.rs .grid .box{margin:0}
+.rs .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.75rem}
+.rs .edu .box{margin:0}
 @media print{.rs .job[hidden]{display:block}.rs .track,.rs .picks,.rs .years{display:none}}
 </style>
 <div class="post rs">
@@ -43,7 +43,7 @@ description: Experience, education, publications and service.
   </div>
 
   <h2>Education</h2>
-  <div class="grid">
+  <div class="edu">
   {% for e in cv.sections.Education %}
     <div class="box"><h3>{{ e.studyType }}</h3><div>{{ e.area }}</div><div class="meta">{{ e.institution }}</div>{% for h in e.highlights %}<div class="meta">{{ h }}</div>{% endfor %}</div>
   {% endfor %}
