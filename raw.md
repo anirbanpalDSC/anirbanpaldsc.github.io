@@ -29,7 +29,7 @@ Driving enterprise modernization through the strategic architecture of agentic A
 **08/04/2014-04/15/2022**
 
   * Directed the enterprise-wide Power BI rollout for 200+ users, establishing a "single source of truth" for clinical and financial data that reduced manual reporting cycles by over 80%.
-  * Developed a high-risk pregnancy identification model that enabled early clinical intervention, resulting in an estimated $1M+ in annual cost avoidance by reducing catastrophic neonatal claims.
+  * Developed a high-risk pregnancy identification model that enabled early clinical intervention.
   * Architected a risk-stratification framework to bracket high-risk members, increasing the efficiency of care management outreach by 25% through improved "True Positive" identification.
   * Automated manual research and reporting tasks, transforming months of legacy data processing into streamlined, repeatable Python and cloud-driven pipelines (Azure).
   * Analyzed the efficacy of "Gap in Care" outreach campaigns, leveraging predictive insights to increase HEDIS-related screening completions (e.g., Colorectal, Breast Cancer).
@@ -54,7 +54,7 @@ Driving enterprise modernization through the strategic architecture of agentic A
 
 ## **Education & Research**
 
-**PhD in Computer Science (AI Specialization), in progress, part-time** | *University of Nebraska at Omaha* | *Research Focus: Applied AI, Socio-Technical Impact of AI.*
+**PhD in Computing & Information Science (Artificial Intelligence concentration), in progress, part-time** | *University of Nebraska at Omaha* | *Research Focus: Applied AI, Socio-Technical Impact of AI.*
 
 **MS in Data Science** | *Bellevue University, Bellevue, Nebraska*
 
