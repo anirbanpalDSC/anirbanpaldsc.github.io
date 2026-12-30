@@ -1,0 +1,60 @@
+---
+layout: default
+permalink: /resume/
+title: resume
+nav: true
+nav_order: 5
+description: Experience, education, publications and service.
+---
+{% assign cv = site.data.cv.cv %}
+<style>
+.rs h2{font-size:1.5rem;margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--global-divider-color)}
+.rs .meta{font-size:.85rem;color:var(--global-text-color-light)}
+.rs .track{position:relative;height:34px;margin-bottom:6px}
+.rs .track button{position:absolute;top:0;bottom:0;padding:0;border:0;border-right:2px solid var(--global-bg-color);background:var(--global-divider-color);cursor:pointer}
+.rs .track button[aria-pressed="true"]{background:var(--global-theme-color)}
+.rs .years{display:flex;justify-content:space-between;margin-bottom:.75rem}
+.rs .picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+.rs .picks button{font:inherit;font-size:.85rem;background:none;color:var(--global-text-color);border:1px solid var(--global-divider-color);border-radius:4px;padding:6px 12px;cursor:pointer}
+.rs .picks button[aria-pressed="true"]{border-color:var(--global-theme-color);color:var(--global-theme-color)}
+.rs .job,.rs .box{background:var(--global-card-bg-color);border:1px solid var(--global-divider-color);border-radius:8px;padding:1rem 1.25rem;margin-bottom:.75rem}
+.rs .job[hidden]{display:none}
+.rs h3{font-size:1.05rem;margin:0 0 .25rem}
+.rs .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.75rem}
+.rs .grid .box{margin:0}
+@media print{.rs .job[hidden]{display:block}.rs .track,.rs .picks,.rs .years{display:none}}
+</style>
+<div class="post rs">
+  <header class="post-header">
+    <h1 class="post-title">Resume</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
+  <p>{{ cv.summary }}</p>
+
+  <h2>Experience</h2>
+  <div id="jobs">
+  {% for job in cv.sections.Experience %}
+    <section class="job" data-start="{{ job.start_date }}" data-end="{{ job.end_date }}" data-org="{{ job.company }}">
+      <h3>{{ job.position }}, {{ job.company }}</h3>
+      <div class="meta">{{ job.start_date | append: '-01' | date: '%b %Y' }} to {% if job.end_date == 'present' %}now{% else %}{{ job.end_date | append: '-01' | date: '%b %Y' }}{% endif %}</div>
+      <ul>{% for item in job.highlights %}<li>{{ item }}</li>{% endfor %}</ul>
+    </section>
+  {% endfor %}
+  </div>
+
+  <h2>Education</h2>
+  <div class="grid">
+  {% for e in cv.sections.Education %}
+    <div class="box"><h3>{{ e.studyType }}</h3><div>{{ e.area }}</div><div class="meta">{{ e.institution }}</div>{% for h in e.highlights %}<div class="meta">{{ h }}</div>{% endfor %}</div>
+  {% endfor %}
+  </div>
+
+  <h2>Publications</h2>
+  {% for p in cv.sections.Publications %}
+    <div class="box"><h3>{{ p.title }}</h3><div class="meta">{{ p.publisher }}</div><div>{{ p.summary }}</div></div>
+  {% endfor %}
+
+  <h2>Professional Service</h2>
+  <div class="box">{% for s in cv.sections['Professional Service'] %}<div><strong>{{ s.label }}:</strong> {{ s.details }}</div>{% endfor %}</div>
+</div>
+<script src="{{ '/assets/js/resume.js' | relative_url }}"></script>
