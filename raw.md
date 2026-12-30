@@ -62,6 +62,9 @@ Driving enterprise modernization through the strategic architecture of agentic A
 
 ### **Selected Publications**
 
+  * **"Designing and Evaluating Public-Facing Multimodal LLMs for Early Autism Screening"** | *DG.O 2026 (publication in process)*
+      * *With U. K. Fatima, S. Gupta, P. Gayashan and C.-H. Tsai. Presented at DG.O 2026.*
+
   * **"Understanding the role of Pax5 in development of taxane-resistant neuroendocrine like prostate cancers"** | *Cell Death and Disease (Nature Portfolio)*
       * *In collaboration with the University of Nebraska Medical Center (UNMC).*
       * Engineered pipeline to analyze genomic sequences, contributing to high-impact biomedical research published in a top-tier peer-reviewed journal.
