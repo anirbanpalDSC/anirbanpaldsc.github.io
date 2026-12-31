@@ -51,7 +51,7 @@ description: Experience, education, publications and service.
 
   <h2>Publications</h2>
   {% for p in cv.sections.Publications %}
-    <div class="box"><h3>{{ p.title }}</h3><div class="meta">{{ p.publisher }}</div><div>{{ p.summary }}</div></div>
+    <div class="box"><h3>{{ p.title }}</h3><div class="meta">{{ p.publisher }}</div><div>{{ p.summary }}</div>{% if p.doi %}<div class="meta">DOI: <a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.doi }}</a></div>{% endif %}</div>
   {% endfor %}
 
   <h2>Professional Service</h2>
