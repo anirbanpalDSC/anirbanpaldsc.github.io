@@ -72,7 +72,7 @@ Driving enterprise modernization through the strategic architecture of agentic A
 ### **Professional Service & Peer Review**
 
   * **Invited Reviewer:**
-      * **Conferences:** ECIR (Information Retrieval), UMAP (User Modeling, Adottion, & Personalization), DG.O (Digital Government).
-      * **Journals:** PeerJ (Computer Science & Life Sciences).
+      * **Conferences:** ECIR (Information Retrieval), UMAP (User Modeling, Adoption, & Personalization), DG.O (Digital Government), ECIS 2027 (European Conference on Information Systems), CIKM (Information and Knowledge Management).
+      * **Journals:** PeerJ (Computer Science & Life Sciences), JITCAR (Journal of Information Technology Case and Application Research).
   * **Program Committee, Track Chair, DG.O 2026** (*Track 12 - Digital Government for Public Health & Healthcare*)
   * *Actively contributing to the global research community through publications and evaluating cutting-edge advancements in information retrieval and adaptive AI systems.*
