@@ -104,6 +104,12 @@ jobs:
       - name: Build search index 🔎
         run: |
           npx -y pagefind@1.6.0 --site _site --root-selector .post --glob "blog/[0-9][0-9][0-9][0-9]/*/index.html"
+      - name: Fix feed title and image addresses 📰
+        run: |
+          name=$(sed -n 's/^blog_name: *//p' _config.yml)
+          url=$(sed -n 's/^url: *\([^ ]*\).*/\1/p' _config.yml)
+          sed -i "s|<title type=\"html\">blank</title>|<title type=\"html\">${name}</title>|" _site/feed.xml
+          sed -i "s|src=\"/\([^/]\)|src=\"${url}/\1|g" _site/feed.xml
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
