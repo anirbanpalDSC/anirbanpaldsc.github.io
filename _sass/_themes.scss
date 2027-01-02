@@ -228,6 +228,12 @@ article p:not(.wn-category):not(.meta), article li, article blockquote {
   font-weight: 400 !important;
   line-height: 1.5 !important;
 }
+// Page subtitles that sit outside <article>.
+.post p.desc, .wn-intro p {
+  font-family: "EB Garamond", Georgia, serif !important;
+  font-size: 1.19rem !important;
+  font-weight: 400 !important;
+}
 .rs p:not(.meta), .rs li {
   font-size: 1.1rem !important;
   line-height: 1.5 !important;
