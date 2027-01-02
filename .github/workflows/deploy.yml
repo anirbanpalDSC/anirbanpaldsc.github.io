@@ -101,6 +101,9 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Build search index 🔎
+        run: |
+          npx -y pagefind@1.6.0 --site _site --root-selector .post --glob "blog/[0-9][0-9][0-9][0-9]/*/index.html"
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

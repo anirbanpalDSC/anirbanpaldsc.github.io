@@ -132,8 +132,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Blog
-blog_description: Notes on evaluating and explaining AI systems
+blog_name: Working Notes
+blog_description: What I'm testing and reading, written up as I go.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
