@@ -22,6 +22,11 @@ description: Experience, education, publications and service.
 .rs h3{font-size:1.05rem;margin:0 0 .25rem}
 .rs .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.75rem}
 .rs .edu .box{margin:0}
+.rs .svc{display:grid;grid-template-columns:minmax(150px,13rem) 1fr;gap:.25rem 1.25rem;padding:.8rem 0}
+.rs .svc+.svc{border-top:1px solid var(--global-divider-color)}
+.rs .svc strong{font-weight:700}
+.rs .svc ul{margin:0;padding:0;list-style:none}
+@media (max-width:576px){.rs .svc{grid-template-columns:1fr}}
 @media print{.rs .job[hidden]{display:block}.rs .track,.rs .picks,.rs .years{display:none}}
 </style>
 <div class="post rs">
@@ -55,6 +60,14 @@ description: Experience, education, publications and service.
   {% endfor %}
 
   <h2>Professional Service</h2>
-  <div class="box">{% for s in cv.sections['Professional Service'] %}<div><strong>{{ s.label }}:</strong> {{ s.details }}</div>{% endfor %}</div>
+  <div class="box">
+  {% for s in cv.sections['Professional Service'] %}
+    {% assign items = s.details | split: '), ' %}
+    <div class="svc">
+      <strong>{{ s.label }}</strong>
+      <ul>{% for item in items %}<li>{{ item }}{% unless forloop.last %}){% endunless %}</li>{% endfor %}</ul>
+    </div>
+  {% endfor %}
+  </div>
 </div>
 <script src="{{ '/assets/js/resume.js' | relative_url }}"></script>
