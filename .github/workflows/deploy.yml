@@ -6,6 +6,7 @@ on:
       - master
       - main
     paths:
+      - "_sass/**"
       - "assets/**"
       - "**.bib"
       - "**.html"
@@ -33,6 +34,7 @@ on:
       - master
       - main
     paths:
+      - "_sass/**"
       - "assets/**"
       - "**.bib"
       - "**.html"
@@ -110,6 +112,9 @@ jobs:
           url=$(sed -n 's/^url: *\([^ ]*\).*/\1/p' _config.yml)
           sed -i "s|<title type=\"html\">blank</title>|<title type=\"html\">${name}</title>|" _site/feed.xml
           sed -i "s|src=\"/\([^/]\)|src=\"${url}/\1|g" _site/feed.xml
+      - name: Point the RSS icon to the subscribe page 🔗
+        run: |
+          find _site -name '*.html' -exec sed -i 's|href="/feed.xml" title="Rss icon"|href="/subscribe/" title="Subscribe by RSS"|g' {} +
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
