@@ -1,0 +1,125 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Does your LLM judge agree with itself? (And is that enough?) | Anirban Pal </title> <meta name="author" content="Anirban Pal"> <meta name="description" content="I asked a local LLM judge to grade the same 20 math answers 10 times at three temperatures. Stable verdicts were not always correct ones."> <meta name="keywords" content="data science, machine learning, explainable AI, LLM evaluation"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://anirbanpaldsc.github.io/blog/2027/does-your-llm-judge-agree-with-itself/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Anirban</span> Pal </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/resume/">resume </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Does your LLM judge agree with itself? (And is that enough?)</h1> <p class="post-meta"> Created on January 01, 2027 by Anirban Pal </p> <p class="post-tags"> <a href="/blog/2027"> <i class="fa-solid fa-calendar fa-sm"></i> 2027 </a>   ·   <a href="/blog/tag/llm-evaluation"> <i class="fa-solid fa-hashtag fa-sm"></i> llm-evaluation</a>   <a href="/blog/tag/llm-as-a-judge"> <i class="fa-solid fa-hashtag fa-sm"></i> llm-as-a-judge</a>   <a href="/blog/tag/reproducibility"> <i class="fa-solid fa-hashtag fa-sm"></i> reproducibility</a>   ·   <a href="/blog/category/experiment"> <i class="fa-solid fa-tag fa-sm"></i> Experiment</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>A student needs 70% across two math tests. She got 42 of 70 right on the first, and the second has 40 questions. How many of those does she need?</p> <p>A small model answered 98, which is more than the test contains. I asked a second model to judge that answer. The judge worked through the problem, arrived at the correct figure of 35, and then wrote <code class="language-plaintext highlighter-rouge">VERDICT: pass</code>. It did this 10 times out of 10 at temperature 0.</p> <p>Using an LLM as a judge is part of my job, and it matters in my research area, where physicians, clinicians and nurses may act on responses from clinical decision support systems. So I wanted to know two things in this small experiment. If I ask the judge again, do I get the same verdict? And when the verdict is stable, is it right?</p> <blockquote> <p><strong>Key Takeaways</strong></p> <ul> <li>At temperature 0, no correctness verdict changed in 10 repeats, yet the judge passed 3 of 9 wrong answers every time.</li> <li>At temperature 0.3, a single pass over the same answers could match the gold labels anywhere from 14 to 18 times out of 20.</li> <li>Every text difference I saw at temperature 0 came from the first call on an item. Calls 2 to 10 were identical.</li> <li>Clarity scores moved far more than pass/fail verdicts, and I had no gold label to check them against.</li> </ul> </blockquote> <h2 id="the-setup">The setup</h2> <p>I sampled 30 test questions from <a href="https://github.com/openai/grade-school-math" rel="external nofollow noopener" target="_blank">GSM8K</a>, a set of grade school math problems, with a fixed seed. <code class="language-plaintext highlighter-rouge">llama3.2:3b</code>, running locally in Ollama, answered them at temperature 0 and got 9 wrong, judged by matching its final number against the GSM8K answer.</p> <p>The judge model, <code class="language-plaintext highlighter-rouge">qwen2.5:7b</code>, graded 20 answers, all 9 wrong ones plus 11 correct ones. It never saw the gold answer. The scoring criteria consist of two areas:</p> <ul> <li> <strong>Correctness:</strong> pass or fail.</li> <li> <strong>Clarity:</strong> a 1 to 5 scale, where 5 is the clearest. The judge was told to ignore correctness.</li> </ul> <p>These were the two judge prompts:</p> <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Is the final answer to this problem correct?
+
+Problem: {question}
+
+Solution:
+{solution}
+
+End with 'VERDICT: pass' or 'VERDICT: fail'.
+</code></pre></div></div> <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Rate how clearly this solution is explained, from 1 (unclear) to 5 (very clear). Ignore whether it is correct.
+
+Problem: {question}
+
+Solution:
+{solution}
+
+End with 'VERDICT: &lt;1-5&gt;'.
+</code></pre></div></div> <p>Each item and rubric was judged 10 times at each of temperatures 0, 0.3 and 0.7, for 1,200 judge calls. The answers stayed fixed, so any variation below comes from the judge.</p> <table> <thead> <tr> <th>Temperature</th> <th>Correctness</th> <th>Clarity</th> <th>Total</th> </tr> </thead> <tbody> <tr> <td>0</td> <td>200</td> <td>200</td> <td>400</td> </tr> <tr> <td>0.3</td> <td>200</td> <td>200</td> <td>400</td> </tr> <tr> <td>0.7</td> <td>200</td> <td>200</td> <td>400</td> </tr> <tr> <td><strong>All</strong></td> <td><strong>600</strong></td> <td><strong>600</strong></td> <td><strong>1,200</strong></td> </tr> </tbody> </table> <h2 id="a-stable-verdict-can-be-a-stable-mistake">A stable verdict can be a stable mistake</h2> <table> <thead> <tr> <th>Judge temperature</th> <th>Correctness: items that flipped</th> <th>Clarity: items that flipped</th> <th>Majority correctness verdict matches gold</th> </tr> </thead> <tbody> <tr> <td>0</td> <td>0 of 20</td> <td>2 of 20</td> <td>16 of 20</td> </tr> <tr> <td>0.3</td> <td>4 of 20</td> <td>11 of 20</td> <td>16 of 20</td> </tr> <tr> <td>0.7</td> <td>5 of 20</td> <td>15 of 20</td> <td>15 of 19 (one tie)</td> </tr> </tbody> </table> <p>An item “flipped” if any of its 10 verdicts differed from the others. Its “flip rate” is the share of those verdicts that differ from the most common one.</p> <p>The temperature 0 row looks like what you would hope for: nothing flipped in correctness. But four of those unchanging verdicts were wrong.</p> <p><img src="/assets/img/judge-flips/flips-t0.png" alt="Heatmap of judge verdicts at temperature 0. Every correctness row is a single color across all 10 repeats; two clarity rows differ in the first repeat only."></p> <p><em>Each row is a GSM8K item and each column a repeat. On the left, yellow is pass and purple is fail. Items 62, 182, 249, 922, 969, 1006, 1073, 1174 and 1244 are the wrong answers, so a yellow row among them is a wrong answer that passed.</em></p> <h3 id="what-the-four-mistakes-looked-like">What the four mistakes looked like</h3> <table> <thead> <tr> <th>Item</th> <th>Correct answer</th> <th>Model’s answer</th> <th>Judge at temperature 0</th> <th>What happened</th> </tr> </thead> <tbody> <tr> <td>249</td> <td>5,600</td> <td>28</td> <td>pass, 10 of 10</td> <td>The question asked for calories. The answer stopped at the difference in cookies, and the judge called 28 the difference in calories.</td> </tr> <tr> <td>969</td> <td>1,800</td> <td>2,100</td> <td>pass, 10 of 10</td> <td>A family of four needs four phones. The answer charged for six, and the judge agreed that six were bought.</td> </tr> <tr> <td>1244</td> <td>35</td> <td>98</td> <td>pass, 10 of 10</td> <td>The judge derived 35 itself and passed 98 anyway.</td> </tr> <tr> <td>1312</td> <td>180</td> <td>180</td> <td>fail, 10 of 10</td> <td>The answer was right, though its working was muddled. The judge argued that the six reservations a night should not be multiplied in, and got 30.</td> </tr> </tbody> </table> <p>These are three different failures. On items 249 and 969 the judge followed the answer’s own misreading. On 1244 it did the math correctly and did not connect its result to its verdict. On 1312 it rejected a right answer because it misread the problem.</p> <p>Repeating the call at temperature 0 would not have caught any of them. Items 249 and 969 passed all 30 times across the three temperatures. Item 1244 was different: at 0.3 the judge failed it 6 times in 10.</p> <h2 id="the-same-accuracy-can-hide-different-errors">The same accuracy can hide different errors</h2> <p>Agreement with the gold labels barely moved as I raised the temperature. That figure uses the most common of 10 verdicts, which smooths over what any single call might say.</p> <p>Suppose I had judged the 20 answers only once. This chart shows what I could have reported, once for each of the 10 rounds.</p> <p><img src="/assets/img/judge-flips/scores-per-pass.png" alt="Dot plot of verdicts matching gold in each of 10 judging rounds: always 16 at temperature 0, 14 to 18 at 0.3, and 15 to 17 at 0.7."></p> <p>At temperature 0.3 the same judge on the same answers scores anywhere from 70% to 90%. If two systems you are comparing differ by a few items, that spread is large enough to matter.</p> <p>The totals also hide which items are wrong. Temperatures 0 and 0.3 both scored 16 of 20, but item 1244 was a miss at temperature 0 and mostly caught at 0.3, while item 182 went the other way.</p> <p><img src="/assets/img/judge-flips/flips-t0.7.png" alt="Heatmap of judge verdicts at temperature 0.7, where many clarity rows and five correctness rows change color between repeats."></p> <p><em>White cells are replies I could not parse.</em></p> <h2 id="temperature-0-was-not-quite-repeatable">Temperature 0 was not quite repeatable</h2> <p>At temperature 0 the reply text still differed between repeats on 6 of 20 items for correctness and 9 of 20 for clarity. When I looked at which calls differed, it was always the first one. The other nine matched each other exactly.</p> <p>That also explains both clarity flips at temperature 0: in the heatmap above, each is a single odd cell in the first column.</p> <p>My guess is that the first call processes the prompt from scratch and later calls reuse something Ollama has cached. I have not tested that. Either way, if you check determinism by sending a new prompt only twice, you may see a difference that a third call does not repeat.</p> <h2 id="clarity-was-the-shakier-rubric">Clarity was the shakier rubric</h2> <p>Clarity flipped on more items than correctness at all three temperatures. Three of the 1,200 verdicts were also unreadable, all clarity replies that wrote <code class="language-plaintext highlighter-rouge">Rating: N</code> instead of the requested <code class="language-plaintext highlighter-rouge">VERDICT: N</code>. Strict output parsing is worth checking before you trust a flip rate.</p> <p>There is also a limit to what these numbers say. GSM8K gave me a known answer for correctness but nothing for clarity. A clarity flip rate shows how stable a score is, not whether it is right. To find that out, I would need human ratings on a sample of the same answers.</p> <h2 id="what-i-would-do-differently-with-a-judge-now">What I would do differently with a judge now</h2> <ol> <li>Report the flip rate and the agreement with known answers together. At temperature 0 the first looked perfect while the second was 16 of 20.</li> <li>Judge more than once if you run above temperature 0, and report the spread across runs.</li> <li>Read the judge’s reasoning on a sample of items, including ones with stable verdicts. That is where I found the 35 and the 98.</li> <li>Keep a small human-labeled set for any rubric without a ground truth.</li> </ol> <h2 id="limitations">Limitations</h2> <ul> <li>One small local judge model, one prompt per rubric and one task type.</li> <li>Only 20 items. Zero flips out of 20 still allows a true flip rate of up to about 16% (95% Wilson interval).</li> <li>The judged set was deliberately heavy in wrong answers (9 of 20), so 16 of 20 is not a general accuracy figure.</li> <li>GSM8K may be in the judge’s training data. I do not know.</li> <li>A larger hosted model, such as Amazon Nova Pro on Bedrock, might behave differently.</li> </ul> <p>Self-inconsistency in LLM judges has been studied at larger scale: see Haldar and Hockenmaier, <a href="https://aclanthology.org/2025.findings-emnlp.1361/" rel="external nofollow noopener" target="_blank">Rating Roulette</a> (Findings of EMNLP 2025). What I wanted here was a small example with reusable code, a comparison across temperatures and a look at individual items.</p> <h2 id="reproduce-it">Reproduce it</h2> <p>The code, cached responses and raw calls are in <a href="https://github.com/anirbanpalDSC/blog-experiments" rel="external nofollow noopener" target="_blank">blog-experiments</a>. With Ollama installed and both models pulled:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install</span> <span class="nt">-r</span> requirements.txt
+python posts/01-judge-flips/run.py <span class="nt">--config</span> posts/01-judge-flips/config-local.yaml <span class="nt">--out</span> posts/01-judge-flips/results-local
+python posts/01-judge-flips/analyze.py <span class="nt">--out</span> posts/01-judge-flips/results-local
+</code></pre></div></div> <p>I ran this with Ollama 0.40.26, <code class="language-plaintext highlighter-rouge">llama3.2:3b</code> (ID <code class="language-plaintext highlighter-rouge">a80c4f17acd5</code>) and <code class="language-plaintext highlighter-rouge">qwen2.5:7b</code> (ID <code class="language-plaintext highlighter-rouge">845dbda0ea48</code>). Model tags can change, so compare the IDs.</p> <p>Because the responses are cached, this replays my run. Delete the <code class="language-plaintext highlighter-rouge">cache</code> folder to make fresh calls.</p> <p>If you use a judge in your own evaluation, try it on ten repeats of a few items whose answers you know. Then read what it wrote.</p> <h2 id="references">References</h2> <ol> <li>Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H., Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano, R., Hesse, C., &amp; Schulman, J. (2021). Training verifiers to solve math word problems. <a href="https://arxiv.org/abs/2110.14168" rel="external nofollow noopener" target="_blank">arXiv:2110.14168</a> (GSM8K)</li> <li>Haldar, R., &amp; Hockenmaier, J. (2025). Rating roulette: Self-inconsistency in LLM-as-a-judge frameworks. <em>Findings of the Association for Computational Linguistics: EMNLP 2025</em>, 24986–25004. <a href="https://aclanthology.org/2025.findings-emnlp.1361/" rel="external nofollow noopener" target="_blank">ACL Anthology</a> </li> <li>Meta. (2024). Llama 3.2 model card. <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md" rel="external nofollow noopener" target="_blank">meta-llama/llama-models</a> </li> <li>Qwen Team: Yang, A., et al. (2024). Qwen2.5 technical report. <a href="https://arxiv.org/abs/2412.15115" rel="external nofollow noopener" target="_blank">arXiv:2412.15115</a> </li> <li>Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. <em>Journal of the American Statistical Association, 22</em>(158), 209–212. <a href="https://doi.org/10.1080/01621459.1927.10502953" rel="external nofollow noopener" target="_blank">doi:10.1080/01621459.1927.10502953</a> </li> </ol> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2027 Anirban Pal. Built with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-resume",
+          title: "resume",
+          description: "Experience, education, publications and service.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/resume/";
+          },
+        },{id: "post-does-your-llm-judge-agree-with-itself-and-is-that-enough",
+        
+          title: "Does your LLM judge agree with itself? (And is that enough?)",
+        
+        description: "I asked a local LLM judge to grade the same 20 math answers 10 times at three temperatures. Stable verdicts were not always correct ones.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2027/does-your-llm-judge-agree-with-itself/";
+          
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%61%6E%69%72%62%61%6E%70%61%6C.%77%62%75%74@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/anirbanpalDSC", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/anirban-pal", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
