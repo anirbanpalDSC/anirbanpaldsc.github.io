@@ -214,6 +214,24 @@ html[data-theme-setting="light"] {
 @font-face { font-family: "Lora"; font-weight: 700; font-display: swap; src: url("../fonts/lora-latin-700-normal.woff2") format("woff2"); }
 
 body, button, input, .navbar, footer { font-family: "Nunito Sans", system-ui, sans-serif !important; }
+
+// Serif body text. Headings, menu, buttons and code keep their own fonts.
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/eb-garamond-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 700; font-style: italic; font-display: swap; src: url("../fonts/eb-garamond-latin-700-italic.woff2") format("woff2"); }
+article p:not(.wn-category), article li, article td, article th, article blockquote, .rs {
+  font-family: "EB Garamond", Georgia, serif !important;
+}
+article p:not(.wn-category):not(.meta), article li, article blockquote {
+  font-size: 1.19rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+.rs p:not(.meta), .rs li {
+  font-size: 1.1rem !important;
+  line-height: 1.5 !important;
+}
 h1, h2, h3, .post-title, .card-title { font-family: "Lora", Georgia, serif !important; font-weight: 600; }
 footer.fixed-bottom, footer.sticky-bottom, footer { background-color: var(--global-footer-bg-color) !important; color: var(--global-footer-text-color) !important; }
 footer a { color: var(--global-footer-link-color) !important; }
