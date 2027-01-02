@@ -79,7 +79,7 @@ An item "flipped" if any of its 10 verdicts differed from the others. Its "flip 
 
 The temperature 0 row looks like what you would hope for: nothing flipped in correctness. But four of those unchanging verdicts were wrong.
 
-![Heatmap of judge verdicts at temperature 0. Every correctness row is a single color across all 10 repeats; two clarity rows differ in the first repeat only.]({{ '/assets/img/judge-flips/flips-t0.png' | relative_url }})
+![Heatmap of judge verdicts at temperature 0. Every correctness row is a single color across all 10 repeats; two clarity rows differ in the first repeat only.]({{ '/assets/img/judge-flips/flips-t0.png' | relative_url }}){: style="max-width: 100%; height: auto;" }
 
 *Each row is a GSM8K item and each column a repeat. On the left, yellow is pass and purple is fail. Items 62, 182, 249, 922, 969, 1006, 1073, 1174 and 1244 are the wrong answers, so a yellow row among them is a wrong answer that passed.*
 
@@ -102,13 +102,13 @@ Agreement with the gold labels barely moved as I raised the temperature. That fi
 
 Suppose I had judged the 20 answers only once. This chart shows what I could have reported, once for each of the 10 rounds.
 
-![Dot plot of verdicts matching gold in each of 10 judging rounds: always 16 at temperature 0, 14 to 18 at 0.3, and 15 to 17 at 0.7.]({{ '/assets/img/judge-flips/scores-per-pass.png' | relative_url }})
+![Dot plot of verdicts matching gold in each of 10 judging rounds: always 16 at temperature 0, 14 to 18 at 0.3, and 15 to 17 at 0.7.]({{ '/assets/img/judge-flips/scores-per-pass.png' | relative_url }}){: style="max-width: 100%; height: auto;" }
 
 At temperature 0.3 the same judge on the same answers scores anywhere from 70% to 90%. If two systems you are comparing differ by a few items, that spread is large enough to matter.
 
 The totals also hide which items are wrong. Temperatures 0 and 0.3 both scored 16 of 20, but item 1244 was a miss at temperature 0 and mostly caught at 0.3, while item 182 went the other way.
 
-![Heatmap of judge verdicts at temperature 0.7, where many clarity rows and five correctness rows change color between repeats.]({{ '/assets/img/judge-flips/flips-t0.7.png' | relative_url }})
+![Heatmap of judge verdicts at temperature 0.7, where many clarity rows and five correctness rows change color between repeats.]({{ '/assets/img/judge-flips/flips-t0.7.png' | relative_url }}){: style="max-width: 100%; height: auto;" }
 
 *White cells are replies I could not parse.*
 
